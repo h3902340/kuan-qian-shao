@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a40">
+  <title>款前哨 ｜ 交易審查工作台</title>
+  <link rel="icon" href="brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a href="#workbench" class="brand" aria-label="款前哨 首頁">
+        <img src="brand.svg" alt="" width="38" height="38">
+        <span>款前哨</span>
+      </a>
+      <div class="mast-divider"></div>
+      <nav aria-label="主要導覽">
+        <button data-view="workbench" aria-current="page">審查工作台</button>
+        <button data-view="history">審查紀錄</button>
+      </nav>
+      <div class="mast-tools">
+        <button class="model-info" id="model-info"></button>
+        <span class="env-badge"><i></i>模擬環境</span>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="page-heading">
+      <div><h1 id="page-title">交易審查工作台</h1><p id="page-subtitle">檢視轉帳前的資金關聯與風險訊號，記錄每筆人工審查決定。</p></div>
+      <div class="batch-date"><span id="calendar-icon"></span><span><small>模擬批次日期</small><b>2026.12.02</b></span></div>
+    </section>
+    <div id="workspace" class="workspace">
+      <aside class="queue panel" aria-labelledby="queue-title">
+        <div class="queue-head"><div class="section-heading"><span id="queue-icon"></span><h2 id="queue-title">案件佇列</h2></div><span id="queue-count" class="count"></span></div>
+        <div class="queue-controls">
+          <label class="search-field"><span id="search-icon"></span><input id="case-search" type="search" placeholder="搜尋案件、客戶或用途" aria-label="搜尋案件、客戶或用途"></label>
+          <div class="filter-row"><label><span class="sr-only">處理進度</span><select id="queue-status"><option value="all">所有進度</option><option value="pending">待審查</option><option value="done">已處理</option></select></label><label><span class="sr-only">風險篩選</span><select id="queue-risk"><option value="all">所有風險</option><option value="high">高風險</option><option value="medium">中風險</option><option value="low">低風險</option></select></label></div>
+        </div>
+        <div id="case-list" aria-label="案件清單"></div>
+      </aside>
+      <section id="case-detail" aria-label="案件詳情" tabindex="-1"></section>
+    </div>
+    <section id="history-panel" hidden></section>
+  </main>
+  <footer><span>款前哨</span><span>本工作台使用模擬交易資料。</span></footer>
+  <dialog id="decision-dialog" aria-labelledby="decision-title">
+    <form id="decision-form">
+      <div class="dialog-head"><h2 id="decision-title">記錄審查決定</h2><button type="button" class="icon-button dialog-close" aria-label="關閉"></button></div>
+      <p id="decision-context" class="dialog-context"></p>
+      <label class="form-label" for="decision-kind">處置方式</label>
+      <select id="decision-kind" required><option value="">請選擇處置方式</option><option value="escalate">轉交複核</option><option value="verify">聯繫確認</option><option value="clear">解除警示</option></select>
+      <label class="form-label" for="decision-note">審查備註 <small>選填</small></label>
+      <textarea id="decision-note" maxlength="500" rows="3" placeholder="記錄判斷依據或後續待確認事項"></textarea>
+      <p class="dialog-help">處置與備註將保存在這個瀏覽器的審查紀錄。</p>
+      <div class="dialog-bottom"><button type="button" class="btn secondary dialog-close">取消</button><button type="submit" id="save-decision" class="btn primary">儲存決定</button></div>
+    </form>
+  </dialog>
+  <dialog id="model-dialog" aria-labelledby="model-title">
+    <div class="dialog-head"><h2 id="model-title">模型說明</h2><button type="button" class="icon-button dialog-close" aria-label="關閉"></button></div>
+    <p>款前哨以模擬交易訓練的邏輯斯迴歸模型，在瀏覽器內計算每筆待轉帳案件的審查分數。</p>
+    <h3>如何解讀分數</h3><p>0–100 分用來排列審查優先順序。分數越高，越需要優先檢視。分數無法換算成真實詐騙機率。</p>
+    <h3>審查依據</h3><p>比對付款雙方的歷史往來、金額與平常的差異，以及收款戶近期匯入與轉出的情形。審查員可沿著關聯圖回查交易明細，再記錄人工決定。</p>
+    <p class="dialog-help">所有客戶、交易與審查情境均為模擬。操作只會影響本機紀錄。</p>
+    <div class="dialog-bottom"><button class="btn primary dialog-close" type="button">關閉說明</button></div>
+  </dialog>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
